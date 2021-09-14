@@ -1,6 +1,7 @@
 # Custom AppBar Widget
 
-`class CustomAppBar extends StatelessWidget with PreferredSizeWidget {
+```
+class CustomAppBar extends StatelessWidget with PreferredSizeWidget {
   @override
   final Size preferredSize;
 
@@ -33,4 +34,5 @@
       ),
     );
   }
-}`
+}
+```

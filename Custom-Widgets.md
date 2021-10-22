@@ -36,3 +36,71 @@ class CustomAppBar extends StatelessWidget with PreferredSizeWidget {
   }
 }
 ```
+
+# TicketCard Widget
+
+---------------------------- TicketCard Widget ----------------------------------
+```
+class TicketCard extends StatelessWidget {
+  Color? backgroundColor;
+  Widget? child;
+  double? roundSize = 30;
+  TicketCard(
+      {Key? key,
+      @required this.backgroundColor,
+      @required this.child,
+      this.roundSize})
+      : super(key: key);
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        child!,
+        Positioned.fill(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.only(
+                      bottomRight: Radius.circular(160),
+                      topRight: Radius.circular(160)),
+                  color: (backgroundColor == null)
+                      ? Colors.white
+                      : backgroundColor,
+                  shape: BoxShape.rectangle,
+                ),
+                height: roundSize,
+                width: (roundSize! / 2),
+              ),
+            ],
+          ),
+        ),
+        Positioned.fill(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(160),
+                      bottomLeft: Radius.circular(160)),
+                  color: (backgroundColor == null)
+                      ? Colors.white
+                      : backgroundColor,
+                  shape: BoxShape.rectangle,
+                ),
+                height: roundSize,
+                width: (roundSize! / 2),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+    ;
+  }
+}
+```
